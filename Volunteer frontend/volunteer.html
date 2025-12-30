@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opportunity Details</title>
+    <link rel="stylesheet" href="style3.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <style></style>
+  </head>
+  <body>
+    <div class="navbar">
+      <img src="imgs/logo dummy.png" id="logo" />
+      <div class="option">
+        <div class="nav-left">
+          <a href="home.html" class="nav-link" id="link">Find Opportunities</a>
+          <a href="business.html" class="nav-link" id="link"
+            >Business Solutions</a
+          >
+          <a href="recruitVolunteer.html" class="nav-link" id="link"
+            >Recruit volunteers</a
+          >
+        </div>
+
+        <div class="nav-right">
+          <span id="userLoginField" class="user-login-field"
+            >Login / Sign up</span
+          >
+        </div>
+      </div>
+    </div>
+    <div id="loading" style="text-align: center; margin-top: 50px">
+      Loading opportunity details...
+    </div>
+
+    <div id="opportunity-container" style="display: none">
+
+      <h1 id="opportunity-title"></h1>
+      <div id="organization-name"></div>
+      
+      <div id="location-preference"></div>
+
+      <div class="action-buttons">
+        <button id="volunteer-btn">I Want to Volunteer</button>
+        <button style="border: 1px solid #ccc">Save</button>
+        <button style="border: 1px solid #ccc">Share</button>
+      </div>
+
+      <h2 id="details">Details</h2>
+      <div class="details-list">
+        <p><strong> <img src="/imgs/end.png" id="details-logo"> Start Date:</strong> <span id="start-date" style="margin-top: 5px; margin-left : 2px"></span></p>
+        <p>
+          <strong> <img src="/imgs/schedule.png" id="sch"> Available Times:</strong>
+          <span style="margin-top: 5px; margin-left : 2px"
+            >Weekdays ( 9am - 5pm ) , Weekend ( 10am - 3pm )</span
+          >
+        </p>
+        <p>
+          <img src="/imgs/team.png" id="peop">
+          <strong>Volunteers Needed:</strong>
+          <span style="margin-top: 5px; margin-left : 2px">4</span>
+        </p>
+
+        <p><strong>
+          <img src="/imgs/infection.png" id="cause" alt="">
+          Cause Areas:</strong> <span id="cause-area" style="margin-top: 5px; margin-left : 2px" ></span></p>
+        <p>
+          <strong>
+            <img src="/imgs/thumbs-up.png" id="thumps" alt="">
+            Good For:</strong>
+          <span style="margin-top: 5px; margin-left : 2px" >Kids, Teens</span>
+        </p>
+      </div>
+
+      <h2>Description</h2>
+      <p id="opportunity-description"></p>
+      <div class="complementary">
+        <img src="/imgs/complementary imagge.png">
+        <div class="details" style="margin-top: 5px; margin-left : 2px">
+          <h2 id="desc">Volunteers will get</h2>
+          <h3>*A waterBottle</h3>
+          <h3>*A Cap</h3>
+          <h3>*A T-shirt</h3>
+          <h3>*Refreshments</h3>
+        </div>
+      </div>
+
+      <h2>Location</h2>
+      <p id="ploc"><img src="/imgs/loc.png" id="loc"><span id="location-badge" class="badge">Remote</span></p>
+      <p><span id="location-text" style="margin-top: 5px; margin-left : 2px"></span></p>
+    </div>
+    <br><br><br><br><br><br><br><br><br><br>
+
+
+      <div class="footer">
+    <div class="footer-content">
+        <div class="footer-section about">
+            <h3>About</h3>
+            <p>
+                VolunteerMatch connects volunteers with opportunities to make a difference in their communities. Join us and be the change!
+            </p>
+        </div>
+        <div class="footer-section contact">
+            <h3>Contact Us</h3>
+            <p>Email: <a href="mailto:info@volunteermatch.org">info@volunteermatch.org</a></p>
+            <p>Phone: +1 234 567 8901</p>
+        </div>
+        <div class="footer-section follow">
+            <h3>Follow Us On</h3>
+            <div class="social-icons">
+                <a href="https://facebook.com" target="_blank"><img src="imgs/facebook.png" alt="Facebook" id="icon"/></a>
+                <a href="https://twitter.com" target="_blank"><img src="imgs/twitter.png" alt="Twitter" /></a>
+                <a href="https://instagram.com" target="_blank"><img src="imgs/instagram.png" alt="Instagram" /></a>
+                <a href="https://linkedin.com" target="_blank"><img src="imgs/linkedin.png" alt="LinkedIn" /></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2025 VolunteerMatch. All rights reserved.
+    </div>
+</div>
+    </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const opportunityId = params.get("id");
+
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    const userType = localStorage.getItem("userType");
+
+    const loadingDiv = document.getElementById("loading");
+    const containerDiv = document.getElementById("opportunity-container");
+
+    if (!opportunityId) {
+        loadingDiv.textContent = "Error: No Opportunity ID specified in the URL.";
+        return;
+    }
+    
+    fetchOpportunityDetails(opportunityId, loggedInUser, userType);
+
+    async function fetchOpportunityDetails(id, loggedInUser, userType) {
+        try {
+            const url = `http://localhost:8080/oppurtunity/opportunity/${id}`;
+            const response = await fetch(url);
+
+            if (response.status === 404) {
+                loadingDiv.textContent = `Error: Opportunity not found (ID: ${id}).`;
+                return;
+            }
+            if (!response.ok) {
+                loadingDiv.textContent = `Server Error: ${response.status}`;
+                return;
+            }
+
+            const data = await response.json();
+            console.log("Fetched data:", data);
+            displayOpportunity(data, id, loggedInUser, userType);
+
+        } catch (error) {
+            console.error("Fetch error:", error);
+            loadingDiv.textContent = "Network error: Could not connect to server.";
+        }
+    }
+
+    function displayOpportunity(data, opportunityId, loggedInUser, userType) {
+    loadingDiv.style.display = "none";
+    containerDiv.style.display = "block";
+
+    document.getElementById("opportunity-title").textContent =
+        data.title || "Untitled";
+
+    document.getElementById("organization-name").textContent =
+        data.organization || "Unknown Org";
+
+    document.getElementById("opportunity-description").textContent =
+        data.description || "No description available.";
+
+    document.getElementById("start-date").textContent =
+        data.eventDate || "Not specified";
+
+    document.getElementById("cause-area").textContent =
+    data.causeArea || "Not specified";
+
+    const volunteerBtn = document.getElementById("volunteer-btn");
+
+    if (volunteerBtn) {
+        if (userType === "org" && loggedInUser === data.organization) {
+            volunteerBtn.textContent = "View Applicants";
+            volunteerBtn.style.backgroundColor = "#007bff";
+            volunteerBtn.onclick = () => showApplicants(opportunityId);
+        } else {
+            volunteerBtn.textContent = "I Want to Volunteer";
+            volunteerBtn.onclick = () => {
+                if (!loggedInUser || userType !== "volunteer") {
+                    if (confirm("You must be logged in as a volunteer to apply. Go to login?")) {
+                        window.location.href = "login.html";
+                    }
+                    return;
+                }
+                applyToOpportunity(opportunityId, loggedInUser, volunteerBtn);
+            };
+        }
+    }
+}
+
+});
+
+async function applyToOpportunity(oppId, volUsername, button) {
+    button.disabled = true;
+    button.textContent = "Submitting...";
+    try {
+        const response = await fetch('http://localhost:8080/apply', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                opportunityId: oppId,
+                volunteerUsername: volUsername
+            })
+        });
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(errorText || "Application failed");
+        }
+        button.textContent = "Applied (Pending)";
+        button.style.backgroundColor = "green";
+    } catch (error) {
+        console.error("Application Error:", error);
+        alert("Error submitting application: " + error.message);
+        button.disabled = false;
+        button.textContent = "I Want to Volunteer";
+    }
+}
+
+async function showApplicants(opportunityId) {
+    const complementaryDiv = document.querySelector(".complementary");
+    if (!complementaryDiv) return;
+    complementaryDiv.innerHTML = "<h3>Loading Applicants...</h3>";
+
+    try {
+        const response = await fetch(`http://localhost:8080/applicants?oppId=${opportunityId}`);
+        if (!response.ok) throw new Error("Failed to fetch applicants");
+
+        const applicants = await response.json();
+        if (applicants.length === 0) {
+            complementaryDiv.innerHTML = "<h3>No applicants yet.</h3>";
+            return;
+        }
+
+        let applicantHtml = "<h3>Applicants</h3><ul style='list-style-type: none; padding: 0;'>";
+        applicants.forEach(app => {
+            applicantHtml += `
+                <li id="applicant-${app.applicationId}" style="border-bottom: 1px solid #eee; padding: 10px; display: flex; justify-content: space-between; align-items: center;">
+                    <span>${app.name} (Status: <span id="status-${app.applicationId}">${app.status}</span>)</span>
+                    <div id="actions-${app.applicationId}">
+                        <button class="approve-btn" onclick="approveApplicant(${app.applicationId})" style="background-color: green; color: white; border: none; padding: 5px;">Approve</button>
+                        <button class="reject-btn" onclick="rejectApplicant(${app.applicationId})" style="background-color: red; color: white; border: none; padding: 5px;">Reject</button>
+                    </div>
+                </li>
+            `;
+        });
+        applicantHtml += "</ul>";
+        complementaryDiv.innerHTML = applicantHtml;
+    } catch (error) {
+        complementaryDiv.innerHTML = "<h3 style='color: red;'>Error loading applicants.</h3>";
+        console.error("Failed to fetch applicants:", error);
+    }
+}
+
+async function approveApplicant(applicationId) {
+    console.log(`Approving applicant ${applicationId}`);
+    try {
+        const response = await fetch(`http://localhost:8080/applicants/approve/${applicationId}`, {
+            method: 'POST'
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to approve application');
+        }
+        const statusEl = document.getElementById(`status-${applicationId}`);
+        if (statusEl) {
+            statusEl.textContent = "Approved";
+            statusEl.style.color = "green";
+            statusEl.style.fontWeight = "bold";
+        }
+        const actionsEl = document.getElementById(`actions-${applicationId}`);
+        if (actionsEl) {
+            actionsEl.innerHTML = "Approved";
+        }
+        
+    } catch (error) {
+        console.error("Approval Error:", error);
+        alert("Could not approve applicant: " + error.message);
+    }
+}
+
+
+async function rejectApplicant(applicationId) {
+    console.log(`Rejecting applicant ${applicationId}`);
+    try {
+        const response = await fetch(`http://localhost:8080/applicants/reject/${applicationId}`, {
+            method: 'POST'
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to reject application');
+        }
+        
+        // --- Provide immediate visual feedback ---
+        // 1. Update the status text
+        const statusEl = document.getElementById(`status-${applicationId}`);
+        if (statusEl) {
+            statusEl.textContent = "Rejected";
+            statusEl.style.color = "red";
+            statusEl.style.fontWeight = "bold";
+        }
+        // 2. Hide the buttons
+        const actionsEl = document.getElementById(`actions-${applicationId}`);
+        if (actionsEl) {
+            actionsEl.innerHTML = "Rejected";
+        }
+
+    } catch (error) {
+        console.error("Rejection Error:", error);
+        alert("Could not reject applicant: " + error.message);
+    }
+}
+
+window.approveApplicant = approveApplicant;
+window.rejectApplicant = rejectApplicant;
+
+</script>
+    <script src="script.js"></script>
+  </body>
+</html>

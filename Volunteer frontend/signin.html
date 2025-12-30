@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style2.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="mainbox">
+      <div class="innerbox"></div>
+      <div class="outerbox">
+        <h2>VolunteerMatch</h2>
+
+        <h3 class="">Kick Start your Volunteer Journey</h3>
+        <h3 style="
+    text-decoration: underline;
+    font-weight: 600;
+    background-color: #2b8fff;
+    padding: 8px 12px 0px 10px;
+    border-radius: 6px;
+      margin-left:25%;
+    display: inline-block;
+">
+    Login as Volunteer
+</h3>
+        <div class="userpass">
+          <input
+            type="text"
+            id="username"
+            placeholder="Username"
+            id="input"
+          /><br />
+          <input
+            type="password"
+            id="password"
+            placeholder="Password"
+          /><br /><br />
+        </div>
+        <button onclick="login()" id="sub-btn">Sign in</button><br><br>
+        <a href="login.html" id="link1">Log in</a>
+        <p id="message"></p>
+      </div>
+    </div>
+
+    <script>
+      async function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const response = await fetch("http://localhost:8080/volunteermatch/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+    });
+
+    let data;
+
+    try {
+        data = await response.json();
+    } catch (e) {
+        data = { message: "Unexpected error" };
+    }
+
+    // Determine message and color based on response
+    if (response.ok) {
+        document.getElementById("message").innerText = data.message || "User registered successfully";
+        document.getElementById("message").style.color = "green";
+        localStorage.setItem("loggedInUser", username);
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1000);
+    } else {
+        document.getElementById("message").innerText = data.message || "Registration failed";
+        document.getElementById("message").style.color = "red";
+    }
+}
+
+    </script>
+  </body>
+</html>

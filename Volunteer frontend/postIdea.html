@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post Idea</title>
+    <link rel="stylesheet" href="style1.css" />
+  </head>
+
+  <style>
+    .org-name {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px; 
+      margin: 20px auto;
+      background-color: #fff;
+      border-radius: 25px;
+      padding: 10px 25px;
+      width: fit-content;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      font-family: "Poppins", sans-serif;
+    }
+
+    .org-name h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #000;
+    }
+
+    .org-name label {
+      font-weight: 700;
+      color: #000;
+    }
+
+    .org-name span {
+      font-weight: 600;
+      color: teal;
+      font-size: 1.05rem;
+    }
+
+    #organization {
+      border: none;
+      border-bottom: 2px solid teal;
+      outline: none;
+      font-size: 1rem;
+      padding: 4px 6px;
+      border-radius: 0;
+      background: transparent;
+      color: #333;
+      width: 220px;
+      transition: all 0.2s ease;
+    }
+
+    #organization:focus {
+      border-bottom-color: #008b8b;
+      box-shadow: 0 2px 0 0 #008b8b;
+    }
+  </style>
+  <body>
+    <div class="navbar">
+  <img src="imgs/logo dummy.png" id="logo" />
+  <div class="option">
+    <div class="nav-left">
+      <a href="index.html" class="nav-link" id="link">Find Opportunities</a>
+      <a href="business.html" class="nav-link" id="link">Business Solutions</a>
+      <a href="recruitVolunteer.html" class="nav-link" id="link">Recruit volunteers</a>
+    </div>
+
+    <div class="nav-right">
+      <span id="userLoginField" class="user-login-field">Login / Sign up</span>
+    </div>
+  </div>
+</div>
+
+    <div class="formPostidea">
+      <form id="postidea">
+        <h2 style="text-align: center">POST YOUR IDEA</h2>
+
+        <div class="org-name">
+          <h3>
+            <label for="organization">Organisation name:</label>
+            <span id="orgNameSpan"></span>
+          </h3>
+          <input
+            type="text"
+            id="organization"
+            name="organization"
+            placeholder="Enter organisation name"
+            style="display: none; margin-top: 8px"
+          />
+        </div>
+
+        <div class="titlediv">
+          <h3>Title</h3>
+          <input
+            type="text"
+            name="title"
+            id="title"
+            placeholder="Enter title of event"
+            required
+          /><br />
+        </div>
+
+        <textarea
+          name="description"
+          id="description"
+          cols="30"
+          rows="10"
+          placeholder="Enter details about event (max 250 words)"
+          required
+        ></textarea>
+
+        <div class="UploadImage">
+          <input type="file" name="imageFile" id="imageFile" accept="image/*" />
+        </div>
+
+        <div class="DiviedTwo">
+          <div>
+            <h3>Enter the event Date</h3>
+            <input type="date" name="eventDate" id="eventDate" required />
+
+            <h3><label for="skills">Skills</label></h3>
+            <select name="skills" id="skills" required>
+              <option value="">Select type</option>
+              <option value="Academics">Academics</option>
+              <option value="Arts">Arts</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Physical Skill">Physical Skill</option>
+            </select>
+          </div>
+
+          <div>
+            <h3>Cause Area</h3>
+            <select name="causeArea" id="causeArea" required>
+              <option value="">Select type</option>
+              <option value="Animal welfare">Animal welfare</option>
+              <option value="Social Care">Social Care</option>
+            </select>
+
+            <h3>Location</h3>
+            <input type="text" name="location" id="location" required />
+
+            <h3>Preference</h3>
+            <select name="preference" id="preference" required>
+              <option value="">Select Preference</option>
+              <option value="Remote">Remote</option>
+              <option value="Onsite">Onsite</option>
+              <option value="Online">Online</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <button type="button" id="post-btn">Post Idea</button>
+
+    <script>
+      (function initOrgNameField() {
+        const stored =
+          sessionStorage.getItem("organisationName") ||
+          localStorage.getItem("organisationName");
+        const span = document.getElementById("orgNameSpan");
+        const input = document.getElementById("organization");
+
+        if (stored && stored.trim() !== "") {
+          span.textContent = stored;
+          span.style.display = "inline";
+          input.style.display = "none";
+          input.value = stored;
+        } else {
+          span.textContent = "";
+          span.style.display = "none";
+          input.style.display = "inline-block";
+          input.required = true;
+        }
+      })();
+      document
+        .getElementById("post-btn")
+        .addEventListener("click", async (event) => {
+          event.preventDefault();
+
+          const orgSpan = document
+            .getElementById("orgNameSpan")
+            .textContent.trim();
+          const orgInput = document.getElementById("organization").value.trim();
+          const organization = orgInput || orgSpan; 
+
+          if (!organization) {
+            alert("Please enter your organisation name.");
+            return;
+          }
+
+          const form = document.getElementById("postidea");
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          const formData = {
+            organization: organization,
+            title: document.getElementById("title").value.trim(),
+            description: document.getElementById("description").value.trim(),
+            eventDate: document.getElementById("eventDate").value,
+            skills: document.getElementById("skills").value,
+            causeArea: document.getElementById("causeArea").value,
+            location: document.getElementById("location").value.trim(),
+            preference: document.getElementById("preference").value,
+          };
+
+          try {
+            const response = await fetch(
+              "http://localhost:8080/oppurtunity/postIdea",
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData),
+              }
+            );
+
+            if (response.ok) {
+              const result = await response.json();
+              alert("Idea Posted Successfully! ID: " + (result.id || ""));
+              sessionStorage.setItem("organisationName", organization);
+              localStorage.setItem("organisationName", organization);
+              form.reset();
+              document.getElementById("orgNameSpan").textContent = organization;
+              document.getElementById("orgNameSpan").style.display = "inline";
+              document.getElementById("organization").style.display = "none";
+            } else {
+              const err = await response.text();
+              alert("Failed to post idea: " + err);
+            }
+          } catch (err) {
+            console.error("Network error:", err);
+            alert("Could not connect to server.");
+          }
+        });
+    </script>
+  </body>
+</html>

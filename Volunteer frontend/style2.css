@@ -1,0 +1,133 @@
+body {
+    margin: 0%;
+    padding: 0%;
+    background-color: rgb(112, 118, 114, 0.5);
+}
+.mainbox{
+    display: flex;
+    margin-top: 04%;
+}
+.outerbox {
+    width: 400px;
+    height: 530px;
+    background-color: whitesmoke;
+    /* margin-left: 43%; */
+    margin-top: 6%;
+}
+
+#link {
+    text-decoration: none;
+    color: inherit;
+    margin-left: 25%;
+    color:rgb(88, 25, 88);
+    font-size: 20px;
+}
+
+.outerbox h2 {
+    padding-top: 7%;
+    font-size: 33px;
+    text-align: center;
+}
+.outerbox h3{
+    font-family: "Libertinus Mono", monospace;
+    opacity: 70%;
+    text-align: center;
+    padding-top: 6%;
+}
+input {
+    margin: 8px;
+    padding: 10px 80px 10px 45px; 
+    width: 200px;
+    font-size: 20px;
+    /* font-family: "Libertinus Mono", monospace; */
+    border-radius: 18px;
+    border: 1px solid rgb(27, 108, 151);
+}
+
+#message {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --input-bg: #1f1f1f;
+    --input-border: #444;
+}
+
+body {
+    font-family: "Dancing Script", cursive;
+    /* background-color: var(--bg-color); */
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* height: 100vh; */
+    transition: 0.3s;
+}
+
+.login-box {
+    text-align: center;
+    background: var(--input-bg);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.userpass{
+    justify-content: center;
+    align-items: center;
+    margin-left: 30px;
+    margin-top: 0px;
+}
+
+#sub-btn{
+    text-align: center;
+    padding:8px 50px;
+    border-radius: 18px;
+    margin-left: 33%;
+    background-color: rgb(75, 61, 61);
+    border: none;
+    font-size: 18px;
+    color: whitesmoke;
+}
+
+#sub-btn:hover{
+    color: whitesmoke;
+    background-color: rgb(161, 161, 161);
+    border: 1px solid #111111;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.innerbox{
+    width:400px;
+    height: 530px;
+    background-image: url("imgs/login logo.png");
+    margin-top: 6%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-top: 6%;
+    border-right: 7px solid #ccc; 
+}
+
+#message {
+    display: block;
+    margin: 14px auto 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: red;     
+    min-height: 22px;
+    font-size: 20px;
+    font-family:"Libertinus Mono", monospace; 
+}
+
+#link1{
+    margin-left: 45%;
+    color:inherit;
+    text-decoration: underline;
+    font-size: 25px;
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recruitment</title>
+    <link rel="stylesheet" href="style1.css" />
+  </head>
+  <body>
+    <div class="navbar">
+      <img src="imgs/logo dummy.png" id="logo" />
+      <div class="option">
+        <div class="nav-left">
+          <a href="home.html" class="nav-link" id="link">Find Opportunities</a>
+          <a href="business.html" class="nav-link" id="link"
+            >Business Solutions</a
+          >
+          <a href="recruitVolunteer.html" class="nav-link" id="link"
+            >Recruit volunteers</a
+          >
+        </div>
+
+        <div class="nav-right">
+          <span id="userLoginField" class="user-login-field"
+            >Login / Sign up</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="register-container" id="registerSection">
+      <h2>Register Your Organisation</h2>
+      <form id="orgRegisterForm">
+
+        <label for="orgName">Organisation Name</label>
+        <input type="text" id="orgName" name="orgName" required />
+         <label for="password">Password</label>
+        <input type="password" id="password" name="password" required />
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required />
+        <label for="orgLocation">Location</label>
+        <input type="text" id="orgLocation" name="orgLocation" required />
+
+        <label for="orgAddress">Address</label>
+        <input type="text" id="orgAddress" name="orgAddress" required />
+
+        <label for="orgType">Type</label>
+        <select id="orgType" name="orgType" required>
+          <option value="">Select type</option>
+          <option value="Non-profitable">Non-profitable</option>
+          <option value="Profitable">Profitable</option>
+          <option value="Business">Business</option>
+          <option value="Recruiters">Recruiters</option>
+          <option value="Organisation">Organisation</option>
+          <option value="Community">Community</option>
+        </select>
+
+        <button type="submit">Register</button>
+      <div class="alt-link">
+        Already Registered?
+        <a id="alreadyHaveBtn">Click here</a>
+      </div>
+    </div>
+
+    <div class="popup" id="successPopup" style="display: none">
+      <div class="popup-content">
+        <h3>Registered Successfully!</h3>
+        <button id="postIdeaBtn">Post Your First Idea</button>
+      </div>
+    </div>
+
+   <script>
+      document.getElementById("alreadyHaveBtn").onclick = function () {
+        window.location.href = "postIdea.html";
+      };
+
+      document.getElementById("orgRegisterForm").onsubmit = async function (e) {
+        e.preventDefault();
+
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        if (password !== confirmPassword) {
+          alert("Error: Passwords do not match!");
+          return;
+        }
+
+        const orgData = {
+          // ORG NAME IS USED AS THE LOGIN ID
+          orgName: document.getElementById("orgName").value, 
+          password: password, // Send raw password
+          
+          orgLocation: document.getElementById("orgLocation").value,
+          orgAddress: document.getElementById("orgAddress").value,
+          orgType: document.getElementById("orgType").value,
+        };
+
+        // These sessionStorage/localStorage items should probably be set after successful login, 
+        // but keeping them here for now based on your original code structure.
+        sessionStorage.setItem("organisationName", orgData.orgName);
+        localStorage.setItem("organisationName", orgData.orgName);
+
+        try {
+          const response = await fetch(
+            "http://localhost:8080/organisation/register",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(orgData),
+            }
+          );
+
+          if (response.ok) {
+            document.getElementById("successPopup").style.display = "flex";
+          } else {
+            const errorBody = await response.text();
+            console.error("Backend Error:", errorBody);
+            alert("Error registering organisation: " + errorBody);
+          }
+        } catch (err) {
+          console.error("Network Error:", err);
+          alert("Could not connect to backend");
+        }
+      };
+
+      document.getElementById("postIdeaBtn").onclick = function () {
+        window.location.href = "postIdea.html";
+      };
+
+      function initializeUserField() {
+        const userField = document.getElementById("userLoginField");
+        const loggedUser =
+          localStorage.getItem("loggedInUser") ||
+          sessionStorage.getItem("loggedInUser");
+
+        if (!userField) return;
+
+        if (loggedUser) {
+          userField.textContent = loggedUser;
+          userField.title = "Click to logout";
+          userField.addEventListener("click", () => {
+            if (confirm("Logout from " + loggedUser + "?")) {
+              localStorage.removeItem("loggedInUser");
+              sessionStorage.removeItem("loggedInUser");
+              userField.textContent = "Login / Sign up";
+            }
+          });
+        } else {
+          userField.textContent = "Login / Sign up";
+          userField.addEventListener("click", () => {
+            window.location.href = "login.html";
+          });
+        }
+      }
+      window.addEventListener("DOMContentLoaded", initializeUserField);
+    </script>
+  </body>
+</html>
+
+

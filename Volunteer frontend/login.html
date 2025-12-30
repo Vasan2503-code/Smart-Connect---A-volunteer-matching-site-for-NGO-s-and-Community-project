@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Login - VolunteerMatch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reusing the same core CSS as orgLogin.html for consistency */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #b0b0b0; /* Grey background like reference */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-container {
+            display: flex;
+            background-color: #fff;
+            width: 900px;
+            height: 550px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        /* --- LEFT SIDE (IMAGE) --- */
+        .image-section {
+            flex: 1.1;
+            /* Use the image you uploaded. Ensure 'imgs/' path is correct for your project */
+            background-image: url('imgs/login logo.png'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* --- RIGHT SIDE (FORM) --- */
+        .form-section {
+            flex: 0.9;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .brand-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .welcome-text {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        /* The "Login as Volunteer" badge */
+        .role-badge {
+            background-color: #3aafa9; /* Teal color like reference */
+            color: white;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            width: 100%;
+            max-width: 320px;
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #3aafa9; /* Teal border like reference */
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+            color: #333;
+            transition: all 0.3s;
+        }
+
+        .input-field::placeholder {
+            color: #999;
+        }
+
+        .input-field:focus {
+            box-shadow: 0 0 5px rgba(58, 175, 169, 0.3);
+        }
+
+        .login-btn {
+            width: 100%;
+            max-width: 150px;
+            padding: 10px;
+            background-color: #4a3f35; /* Dark brown color from reference */
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #362e27;
+        }
+
+        .signup-link, .switch-login-link {
+            margin-top: 20px; /* Adjusted margin */
+            font-family: 'Dancing Script', cursive;
+            font-size: 18px;
+            color: #555;
+            line-height: 1.5; /* Spacing for multiple links */
+        }
+
+        .signup-link a, .switch-login-link a {
+            color: #6a1b9a; /* Purple link color from reference */
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        #message {
+            margin-top: 15px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="image-section"></div>
+
+        <div class="form-section">
+            <h1 class="brand-title">VolunteerMatch</h1>
+            <p class="welcome-text">Welcome Back to VolunteerMatch</p>
+
+            <div class="role-badge">Login as Volunteer</div>
+
+            <div class="input-group">
+                <input type="text" id="username" class="input-field" placeholder="Username" required>
+                <input type="password" id="password" class="input-field" placeholder="Password" required>
+            </div>
+
+            <button onclick="loginVolunteer()" class="login-btn">Login</button>
+            <p id="message"></p>
+
+            <div class="signup-link">
+                Doesn't have account? <a href="signin.html">Sign up</a>
+            </div>
+            <div class="switch-login-link">
+                <a href="orgLogin.html">Login as Organisation</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loginVolunteer() {
+            const usernameInput = document.getElementById("username").value;
+            const passwordInput = document.getElementById("password").value;
+            const messageElement = document.getElementById("message");
+
+            messageElement.innerText = "Logging in...";
+            messageElement.style.color = "#666";
+
+            try {
+                // IMPORTANT: Ensure this URL matches your Spring Boot Controller for VOLUNTEER login
+                // Assuming you'll have a separate /volunteer/login endpoint
+                const response = await fetch("http://localhost:8080/volunteermatch/login", { 
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    // Make sure your backend DTO matches 'username' and 'password' if different from orgName
+                    body: JSON.stringify({ username: usernameInput, password: passwordInput }),
+                });
+
+                if (response.ok) {
+                    // --- CRITICAL CONCEPT IMPLEMENTATION ---
+                    // 1. Save the username
+                    localStorage.setItem("loggedInUser", usernameInput);
+                    // 2. Save the user TYPE
+                    localStorage.setItem("userType", "volunteer");
+                    // ---------------------------------------
+
+                    messageElement.innerText = "Login Successful! Redirecting...";
+                    messageElement.style.color = "green";
+
+                    setTimeout(() => {
+                        // Redirect volunteers to their main opportunities page
+                        window.location.href = "index.html"; 
+                    }, 1000);
+
+                } else {
+                    const errorText = await response.text();
+                    messageElement.innerText = errorText || "Invalid Username or Password";
+                    messageElement.style.color = "red";
+                }
+            } catch (error) {
+                console.error("Login Error:", error);
+                messageElement.innerText = "Server connection failed.";
+                messageElement.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>

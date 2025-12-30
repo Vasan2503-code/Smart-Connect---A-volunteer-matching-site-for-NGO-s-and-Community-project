@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Opportunities</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .search-bar-container{
+            background: #f9f9f9;
+            border-radius: 5px;
+            padding: 30px 75px 30px 75px;
+            box-shadow: 0 5px 8px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+         
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 32px;
+            /* Increased gap for more space */
+            align-items: center;
+            width: 80%;
+            justify-content: center;
+            max-width: 1100px;
+        }
+
+        #locationType {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #3aafa9;
+            font-size: 15px;
+            background: #fff;
+            color: black;
+            box-sizing: border-box;
+        }
+
+        #locationType::placeholder {
+            color: rgba(0, 0, 0, 0.5);
+            opacity: 1;
+        }
+
+        .search-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-width: 180px;
+        }
+
+        .search-group label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 15px;
+            color: #2b7a78;
+        }
+
+        .search-group select,
+        .search-group input {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #3aafa9;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        .search-group .icon-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-btn {
+            background: #3aafa9;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 28px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 22px;
+        }
+
+        .search-btn:hover {
+            background: #2b7a78;
+        }
+
+        .results {
+            width: 80%;
+            margin: 40px auto 0 auto;
+            min-height: 200px;
+        }
+
+        .cause-icon {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        #locationType option[value=""],
+        #skills option[value=""],
+        #causeArea option[value=""] {
+            color: rgba(0, 0, 0, 0.5);
+        }
+
+        #skills,
+        #causeArea {
+            color: black;
+        }
+
+
+        .Search-con{
+            width:100%;
+        
+            height: fit-content;
+            display: flex;
+            justify-content: center;
+
+        }
+    </style>
+</head>
+
+<body>
+   <div class="navbar">
+  <img src="imgs/logo dummy.png" id="logo" />
+  <div class="option">
+    <div class="nav-left">
+      <a href="index.html" class="nav-link" id="link">Find Opportunities</a>
+      <a href="business.html" class="nav-link" id="link">Business Solutions</a>
+      <a href="recruitVolunteer.html" class="nav-link" id="link">Recruit volunteers</a>
+    </div>
+
+    <div class="nav-right">
+      <span id="userLoginField" class="user-login-field">Login / Sign up</span>
+    </div>
+  </div>
+</div>
+
+    <div style="width:100%;height:1px;background:#e0e0e0;box-shadow:0 1px 2px rgba(0,0,0,0.05);margin-bottom:0;"></div>
+    <br>
+    <div class="Search-con">
+
+        <div class="search-bar-container">
+            <form class="search-bar" id="searchForm">
+                <div class="search-group">
+                    <label for="location">Location</label>
+                    <input type="text" name="location" id="location" placeholder="Enter Location">
+                </div>
+
+                <div class="search-group">
+                    <label for="skills">Skills</label>
+                    <select id="skills" name="skills">
+                        <option value="">Select Skills</option>
+                        <option value="Academics">Academics</option>
+                        <option value="Arts">Arts</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="HR">HR</option>
+                        <option value="Sports Events">Sports Events</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Physical Skill">Physical Skill</option>
+                    </select>
+                </div>
+
+                <div class="search-group">
+                    <label for="causeArea">Cause Area</label>
+                    <select id="causeArea" name="causeArea">
+                        <option value="">Select Cause Area</option>
+                        <option value="Animal Welfare">🐾 Animal Welfare</option>
+                        <option value="Social Care">🧑‍🤝‍🧑 Social Care</option>
+                        <option value="Arts & Culture">🎨 Arts & Culture</option>
+                        <option value="Community Service">👥 Community Service</option>
+                        <option value="Education">🎓 Education</option>
+                        <option value="Health">🏥 Health</option>
+                        <option value="Disaster Relief">🚨 Disaster Relief</option>
+                        <option value="Sports & Recreation">⚽ Sports & Recreation</option>
+                        <option value="Environment">🌱 Environment</option>
+                        <option value="Women's Empowerment">👩 Women's Empowerment</option>
+                        <option value="Heritage Conservation">🏛️ Heritage Conservation</option>
+                        <option value="Scholarships">🎓 Scholarships</option>
+                        <option value="Community Development">🏘️ Community Development</option>
+                        <option value="Emergency Services">🚑 Emergency Services</option>
+                        <option value="Political Advocacy">🗳️ Political Advocacy</option>
+                    </select>
+                </div>
+
+                <div class="search-group">
+                    <label for="preference">Preference</label>
+                    <select id="preference" name="preference">
+                        <option value="">Select Preference</option>
+                        <option value="Online">Online</option>
+                        <option value="Offline">Offline</option>
+                        <option value="Hybrid">Hybrid</option>
+                        <option value="Hybrid">Onsite</option>
+                    </select>
+                </div>
+
+                <div class="search-group">
+                    <label for="eventDate">Availability Date</label>
+                    <input type="date" name="eventDate" id="eventDate">
+                </div>
+
+                <button type="button" onclick="fetchOpportunities()" class="search-btn">Search</button>
+            </form>
+        </div>
+    </div>
+
+
+
+    <div class="results" id="results">
+
+        <div class="opportunity-card default-card" style="opacity:1; transition:opacity 0.5s;">
+            <div class="opportunity-logo">
+                <img src="imgs/community.jpeg" alt="Logo" style="width:108px;height:108px;border-radius:6px;">
+            </div>
+            <div class="opportunity-content">
+                <div class="opportunity-header">
+                    <h2>Social Media Awareness Event</h2>
+                    <span class="org">FirstBorn Trust</span>
+                </div>
+                <div class="opportunity-meta">
+                    <span class="remote-tag">Onsite</span>
+                    <span class="location-tag"><span>📍</span>Coimbatore gandhipark</span>
+                </div>
+                <p class="description">Make the GEN-Z to be aware of social issues and encourage them to participate in
+                    community service.</p>
+                <div class="tags">
+                    <span class="cause">Community</span>
+                    <span class="skill">Communication</span>
+                </div>
+                <div class="date">Posted: Today</div>
+                <button class="volunteer-btn" onclick="volunteer.html">I Want to Volunteer</button>
+            </div>
+        </div>
+        <div class="opportunity-card default-card" style="opacity:1; transition:opacity 0.5s;">
+            <div class="opportunity-logo">
+                <img src="imgs/school.jpg" alt="Logo" style="width:108px;height:108px;border-radius:6px;">
+            </div>
+            <div class="opportunity-content">
+                <div class="opportunity-header">
+                    <h2>Teach to Rural and Urban Schools about Importance of Education</h2>
+                    <span class="org">GOV OF Tamil Nadu</span>
+                </div>
+                <div class="opportunity-meta">
+                    <span class="remote-tag">Remote</span>
+                    <span class="location-tag"><span>📍</span> Anywhere</span>
+                </div>
+                <p class="description">To satisfy the urban and rural schools with lack of Teachers</p>
+                <div class="tags">
+                    <span class="cause">Community</span>
+                    <span class="skill">All Skills</span>
+                </div>
+                <div class="date">Posted: Today</div>
+                <button class="volunteer-btn" disabled>I Want to Volunteer</button>
+            </div>
+        </div>
+
+        <div class="opportunity-card default-card" style="opacity:1; transition:opacity 0.5s;">
+            <div class="opportunity-logo">
+                <img src="imgs/cancer.webp" alt="Logo" style="width:108px;height:108px;border-radius:6px;">
+            </div>
+            <div class="opportunity-content">
+                <div class="opportunity-header">
+                    <h2>Volunteer for Cancer Awareness Program</h2>
+                    <span class="org">TN Cancer Institute</span>
+                </div>
+                <div class="opportunity-meta">
+                    <span class="remote-tag">Onsite</span>
+                    <span class="location-tag"><span>📍</span>Coimbatore Codissia Mahal</span>
+                </div>
+                <p class="description">Join us in raising awareness about cancer and its impact on our community. Your
+                    support can make a difference!</p>
+                <div class="tags">
+                    <span class="cause">Social</span>
+                    <span class="skill">Communication</span>
+                </div>
+                <div class="date">Posted:09/30/2025</div>
+                <button class="volunteer-btn" disabled>I Want to Volunteer</button>
+            </div>
+        </div>
+    </div>
+
+    <br><br><br><br><br><br><br>
+    <br><br><br><br><br><br><br>
+
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h3>About</h3>
+                <p>
+                    VolunteerMatch connects volunteers with opportunities to make a difference in their communities.
+                    Join us and be the change!
+                </p>
+            </div>
+            <div class="footer-section contact">
+                <h3>Contact Us</h3>
+                <p>Email: <a href="mailto:info@volunteermatch.org">info@volunteermatch.org</a></p>
+                <p>Phone: +1 234 567 8901</p>
+            </div>
+            <div class="footer-section follow">
+                <h3>Follow Us On</h3>
+                <div class="social-icons">
+                    <a href="https://facebook.com" target="_blank"><img src="imgs/facebook.png" alt="Facebook"
+                            id="icon" /></a>
+                    <a href="https://twitter.com" target="_blank"><img src="imgs/twitter.png" alt="Twitter" /></a>
+                    <a href="https://instagram.com" target="_blank"><img src="imgs/instagram.png" alt="Instagram" /></a>
+                    <a href="https://linkedin.com" target="_blank"><img src="imgs/linkedin.png" alt="LinkedIn" /></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 VolunteerMatch. All rights reserved.
+        </div>
+    </div>
+    <script>
+        function updateSelectColor(selectId) {
+            const select = document.getElementById(selectId);
+            if (select.value === "") {
+                select.style.color = "rgba(0,0,0,0.5)";
+            } else {
+                select.style.color = "black";
+            }
+        }
+        ["eventDate", "skills", "causeArea", "preference"].forEach(id => {
+            const sel = document.getElementById(id);
+            sel.addEventListener("change", () => updateSelectColor(id));
+            updateSelectColor(id); 
+        });
+
+        function renderOpportunities(opportunities) {
+            const container = document.getElementById('opportunitiesResultsContainer');
+            container.innerHTML = ''; 
+
+            if (!opportunities || opportunities.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#2b7a78; font-weight:600;">No opportunities found matching your criteria.</p>';
+                return;
+            }
+
+            opportunities.forEach(opportunity => {
+                const detailLink = `volunteer.html?id=${opportunity.id}`;
+                const descriptionSnippet = opportunity.description ? opportunity.description.substring(0, 100) + '...' : 'No description available.';
+
+                const cardHtml = `
+                    <div class="opportunity-card" id="opp-${opportunity.id}">
+                        <div class="opportunity-logo">
+                            <!-- Placeholder Image (replace with actual image URL later) -->
+                            <img src="imgs/${opportunity.causeArea.toLowerCase().replace(/\s/g, '')}.jpg" alt="Logo" onerror="this.onerror=null;this.src='imgs/default.jpg';" style="width:108px;height:108px;border-radius:6px;">
+                        </div>
+                        <div class="opportunity-content">
+                            <div class="opportunity-header">
+                                <h2>${opportunity.title}</h2>
+                                <span class="org">${opportunity.organization}</span>
+                            </div>
+                            <div class="opportunity-meta">
+                                <span class="remote-tag">${opportunity.preference}</span>
+                                <span class="location-tag"><span>📍</span>${opportunity.location}</span>
+                            </div>
+                            <p class="description">${descriptionSnippet}</p>
+                            <div class="tags">
+                                <span class="cause">${opportunity.causeArea}</span>
+                                <span class="skill">${opportunity.skills}</span>
+                            </div>
+                            <div class="date">Event Date: ${opportunity.eventDate || 'TBD'}</div>
+                            
+                            <!-- CRITICAL FIX: Link to the details page with the unique ID -->
+                            <button class="volunteer-btn" onclick="checkLoginAndProceed(${opportunity.id})">I Want to Volunteer</button>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        // --- NEW FUNCTION: Check login status when button is clicked ---
+function checkLoginAndProceed(opportunityId) {
+    // 1. Get user from storage
+    const user = localStorage.getItem("loggedInUser") || sessionStorage.getItem("loggedInUser");
+
+    // 2. Check if they exist
+    if (user) {
+        // LOGGED IN: Proceed to the volunteer details page
+        // We pass the ID so the next page knows which one they clicked
+        window.location.href = "volunteer.html?id=" + opportunityId;
+    } else {
+        // NOT LOGGED IN: Show a standard browser confirmation box
+        if (confirm("You must be logged in to volunteer. Would you like to login now?")) {
+            // If they click "OK", send them to login
+            window.location.href = "login.html";
+        }
+        // If they click "Cancel", nothing happens, they stay on the same page.
+    }
+}
+    </script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
